@@ -20,7 +20,7 @@ export function cleanOutfit(o){
   return r;
 }
 export class Room{
-  constructor(code){Object.assign(this,{code,players:new Map(),host:null,phase:'lobby',opts:{rounds:3,dress:90,max:8},round:0,theme:'',ends:0,order:[],idx:0,votes:new Map(),results:[],dirty:true,nextId:1});}
+  constructor(code){Object.assign(this,{code,players:new Map(),host:null,phase:'lobby',opts:{rounds:3,dress:300,max:8},round:0,theme:'',ends:0,order:[],idx:0,votes:new Map(),results:[],dirty:true,nextId:1});}
   online(){return [...this.players.values()].filter(p=>p.on);}
   join(name,token){
     let p=[...this.players.values()].find(x=>x.token===token);
@@ -51,7 +51,7 @@ export class Room{
     const host=id===this.host;
     if(m.t==='ready'&&this.phase==='lobby') p.ready=!p.ready;
     else if(m.t==='opts'&&host&&this.phase==='lobby')
-      this.opts={rounds:int(m.rounds,1,5,this.opts.rounds),dress:int(m.dress,60,180,this.opts.dress),max:int(m.max,Math.max(2,this.players.size),12,this.opts.max)};
+      this.opts={rounds:int(m.rounds,1,5,this.opts.rounds),dress:int(m.dress,60,600,this.opts.dress),max:int(m.max,Math.max(2,this.players.size),12,this.opts.max)};
     else if(m.t==='start'&&host&&this.phase==='lobby'&&this.online().length>=2&&this.online().every(x=>x.ready||x.id===id)){
       this.round=0;for(const x of this.players.values())x.score=0;this.newRound(now);
     }

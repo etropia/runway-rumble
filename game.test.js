@@ -36,7 +36,7 @@ test('only the host can start or change options, and 2+ players are needed',()=>
   const {r,ps}=mk(2);ps.forEach(p=>r.handle(p.id,{t:'ready'},0));
   r.handle(ps[1].id,{t:'start'},0);assert.equal(r.phase,'lobby');
   r.handle(ps[1].id,{t:'opts',rounds:5},0);assert.equal(r.opts.rounds,3);
-  r.handle(ps[0].id,{t:'opts',rounds:99,dress:1,max:1},0);assert.deepEqual(r.opts,{rounds:3,dress:90,max:8});
+  r.handle(ps[0].id,{t:'opts',rounds:99,dress:1,max:1},0);assert.deepEqual(r.opts,{rounds:3,dress:300,max:8});
   const solo=mk(1);solo.r.handle(solo.ps[0].id,{t:'start'},0);assert.equal(solo.r.phase,'lobby');
 });
 test('late joiners are refused but a returning player keeps their score',()=>{
@@ -72,4 +72,7 @@ test('names are unique even when long',()=>{
 test('outfit changes after locking in are ignored and junk is sanitised',()=>{
   const {r,ps}=mk(2);begin(r,ps);r.handle(ps[0].id,{t:'outfit',o:{top:99999,hair:'x',acc:[1,1,2,-5,'a',3,4,5,6,7,8],col:{top:99,hair:-3},walk:50,pat:-1,lip:1e9}},0);
   const o=ps[0].outfit;assert.equal(o.top,-1);assert.equal(o.hair,-1);assert.ok(o.acc.length<=6&&new Set(o.acc).size===o.acc.length);assert.equal(o.walk,0);assert.equal(o.pat,0);assert.equal(o.lip,-1);
+});
+test('the host can pick a 10 minute dressing time',()=>{
+  const {r,ps}=mk(2);r.handle(ps[0].id,{t:'opts',dress:600},0);begin(r,ps);assert.equal(r.ends,3000+600000);
 });

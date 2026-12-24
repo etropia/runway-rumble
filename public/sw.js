@@ -1,6 +1,6 @@
 // Offline shell: the game files are saved on the device so the app opens fast.
 // Playing still needs the internet, because the show runs on the server.
-const V='rr-v2',SHELL=['/','/main.js','/avatar.js','/config.js','/three.module.js','/display.woff2','/body.woff2','/logo.svg','/icon.svg','/manifest.webmanifest'];
+const V='rr-v6',SHELL=['/','/main.js','/avatar.js','/config.js','/three.module.js','/display.woff2','/body.woff2','/logo.svg','/icon.svg','/manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const keep=(r,x)=>{if(x.ok){const c=x.clone();caches.open(V).then(ca=>ca.put(r,c));}return x;};

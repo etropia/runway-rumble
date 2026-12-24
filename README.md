@@ -23,3 +23,9 @@ Open the hosted https link in a browser. Chrome, Edge and Android show an "Insta
 
 ## Phones and tablets
 The game detects touch devices and switches to a light mode (lower resolution, no chandelier lights, flat picture cards for far-away displays, items loading in the background). Controls: the round joystick walks, drag anywhere else to look around, pinch to zoom, the big arrow jumps, the smiley opens emotes. Add `?quality=high` to the address to force full quality, or `?quality=low` on a computer to preview the light mode.
+
+## Piano
+Walk up to the grand piano in the hotel to get a keyboard. Play with F G H J K L ; ' (white keys) and T Y I O P (black keys), or tap the keys. Friends in the room hear you.
+
+## Couple emotes
+Q kiss and 9, 0, - (hug, high five, slow dance): stand close and both pick the same one. E swings a toy hammer: a friend right next to you gets dizzy with stars. The garden with more boutiques is through the front doors.
