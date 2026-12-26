@@ -27,5 +27,5 @@ The game detects touch devices and switches to a light mode (lower resolution, n
 ## Piano
 Walk up to the grand piano in the hotel to get a keyboard. Play with F G H J K L ; ' (white keys) and T Y I O P (black keys), or tap the keys. Friends in the room hear you.
 
-## Couple emotes
-Q kiss and 9, 0, - (hug, high five, slow dance): stand close and both pick the same one. E swings a toy hammer: a friend right next to you gets dizzy with stars. The garden with more boutiques is through the front doors.
+## Hotel controls
+B opens the emote menu (kiss, hug, high five and slow dance need you both close and doing the same one; Bonk makes a nearby friend dizzy). The piano is in the lounge at the end of the south corridor: press R next to the bench to sit, play with F G H J K L ; ' and T Y I O P, press R to stand. Nail paint bar and Nail art studio are off the west hall.

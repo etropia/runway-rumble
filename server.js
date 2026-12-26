@@ -41,7 +41,7 @@ wss.on('connection',ws=>{
       const room=ws.room,others=msg=>{for(const o of wss.clients)if(o!==ws&&o.room===room)send(o,msg);};
       if(m.t==='pos'){ // live movement in the hotel: relayed, never stored
         const n=(v,a)=>Math.max(-a,Math.min(a,+v||0));
-        if(room.phase==='dress')others({t:'pos',id:ws.pid,x:n(m.x,13),z:n(m.z,10),f:n(m.f,1e4),v:n(m.v,8),e:n(m.e,15)|0,j:n(m.j,1e6)|0});
+        if(room.phase==='dress')others({t:'pos',id:ws.pid,x:n(m.x,13),z:n(m.z,10),f:n(m.f,1e4),v:n(m.v,8),e:n(m.e,16)|0,j:n(m.j,1e6)|0});
         return;
       }
       if(m.t==='note'){if(room.phase==='dress'&&Number.isInteger(m.n)&&m.n>=0&&m.n<13)others({t:'note',id:ws.pid,n:m.n});return;}

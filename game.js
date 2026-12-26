@@ -1,5 +1,5 @@
 // Pure, server-authoritative state machine. Time is passed in, so it is testable.
-import {ITEMS,COLORS,LIPS,EYES,PATTERNS,WALKS,SKINS,THEMES,defaultOutfit} from './public/config.js';
+import {ITEMS,COLORS,LIPS,EYES,PATTERNS,WALKS,NAIL_SHAPES,NAIL_ART,SKINS,THEMES,defaultOutfit} from './public/config.js';
 const BAD=/fuck|shit|bitch|cunt|nigg|fag|slut|whore|dick|rape/i;
 const int=(v,min,max,d)=>Number.isInteger(v)&&v>=min&&v<=max?v:d;
 export function cleanName(s){
@@ -15,7 +15,7 @@ export function cleanOutfit(o){
   for(const k of ['hair','face','top','bottom','dress','shoes','hat','gloves','socks','hand','pose'])
     r[k]=int(o?.[k],-1,ITEMS[k].length-1,r[k]);
   r.acc=Array.isArray(o?.acc)?[...new Set(o.acc.filter(i=>int(i,0,ITEMS.acc.length-1,-1)>=0))].slice(0,6):[];
-  r.walk=int(o?.walk,0,WALKS.length-1,0);r.lip=int(o?.lip,-1,LIPS.length-1,-1);r.eye=int(o?.eye,-1,EYES.length-1,-1);r.nail=int(o?.nail,-1,COLORS.length-1,-1);r.pat=int(o?.pat,0,PATTERNS.length-1,0);
+  r.walk=int(o?.walk,0,WALKS.length-1,0);r.lip=int(o?.lip,-1,LIPS.length-1,-1);r.eye=int(o?.eye,-1,EYES.length-1,-1);r.nail=int(o?.nail,-1,COLORS.length+LIPS.length-1,-1);r.nail2=int(o?.nail2,-1,COLORS.length+LIPS.length-1,-1);r.art=int(o?.art,0,NAIL_ART.length-1,0);r.shape=int(o?.shape,0,NAIL_SHAPES.length-1,0);r.pat=int(o?.pat,0,PATTERNS.length-1,0);
   for(const k in r.col) r.col[k]=int(o?.col?.[k],0,COLORS.length-1,r.col[k]);
   return r;
 }
